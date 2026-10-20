@@ -128,8 +128,8 @@ Not all operating system kernels provide sandboxing mechanisms similar to
 Linux and FreeBSD.
 @xref{Sandboxing}.
 
-If unsupported, operations that require sandboxing should fail,
-unless sandboxing is explicitly disabled by the caller.
+When porting BookmarkFS to such systems, operations that require sandboxing
+should fail, unless sandboxing is explicitly disabled by the caller.
 @end table
 
 
@@ -983,7 +983,7 @@ If they care, they can add a prefix to the filename, and let the application
 do the sorting.
 
 However, the order of which a bookmark entry appears in the web browser
-sometimes does matter.
+sometimes @emph{does} matter.
 In BookmarkFS, the directory traversal order is guaranteed to be
 equivalent to that order.
 New entries are appended to the end; removed entries do not affect
@@ -1258,7 +1258,7 @@ The common filename extension for shared library files on the current platform
 @section Firefox Backend
 
 The Firefox backend provides access to the bookmark data of the web browser
-@uref{https://www.mozilla.org/en-US/firefox/new/, Mozilla Firefox}
+@uref{https://www.firefox.com/, Mozilla Firefox}
 and its derivatives, notably @uref{https://www.torproject.org/, Tor Browser}
 and @uref{https://librewolf.net/, Librewolf}.
 
