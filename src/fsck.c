@@ -340,6 +340,11 @@ init_handler (
     if (info->flags.readonly) {
         flags |= BOOKMARKFS_FSCK_HANDLER_READONLY;
     }
+    if (handler->init != NULL) {
+        if (0 != handler->init(0)) {
+            return -1;
+        }
+    }
     if (0 != handler->create(info->handler_opts, flags, &ctx->handler_ctx)) {
         return -1;
     }

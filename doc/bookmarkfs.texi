@@ -3511,6 +3511,7 @@ The symbol should name a data object identifier of the following type:
 
 struct bookmarkfs_fsck_handler @{
     bookmarkfs_fsck_handler_info_func *info;
+    bookmarkfs_fsck_handler_init_func *init;
 
     bookmarkfs_fsck_handler_create_func  *create;
     bookmarkfs_fsck_handler_destroy_func *destroy;
@@ -3522,6 +3523,29 @@ struct bookmarkfs_fsck_handler @{
 Each field is a function pointer provided by the fsck handler.
 Some can be optional and set to @code{NULL}, if the backend
 does not support the corresponding features.
+
+
+@node Initialize Handler
+@subsection Initialize Handler
+
+If not @code{NULL}, the @code{init} function is called after loading the
+filesystem-check handler library, before creating any handler context.
+It is guaranteed to be called exactly once.
+
+Type of the @code{init} function is defined as:
+
+@example c
+typedef int (bookmarkfs_fsck_handler_init_func) (
+    uint32_t flags
+);
+@end example
+
+Function arguments:
+
+@table @code
+@item flags
+This argument is reserved and should have a value of @t{0}.
+@end table
 
 
 @node Get Handler Information

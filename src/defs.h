@@ -37,12 +37,6 @@
 #  define FUNCATTR_COLD
 #endif  /* defined(HAVE_FUNC_ATTRIBUTE_COLD) */
 
-#ifdef HAVE_FUNC_ATTRIBUTE_DESTRUCTOR
-#  define FUNCATTR_DTOR  __attribute__((destructor))
-#else
-#  define FUNCATTR_DTOR
-#endif  /* defined(HAVE_FUNC_ATTRIBUTE_DESTRUCTOR) */
-
 #ifdef HAVE_FUNC_ATTRIBUTE_MALLOC
 #  define FUNCATTR_MALLOC  __attribute__((malloc))
 #else

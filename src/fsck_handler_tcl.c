@@ -62,7 +62,6 @@ struct parsed_opts {
 };
 
 // Forward declaration start
-static void         finalize_tcl  (void) FUNCATTR_DTOR;
 static int          init_handler  (struct handler_ctx *);
 static Tcl_Interp * init_interp   (uint32_t);
 static int          parse_opts    (struct bookmarkfs_conf_opt const *,
@@ -71,12 +70,6 @@ static void         print_help    (void);
 static void         print_version (void);
 static int          set_tcl_var   (Tcl_Interp *, char const *, size_t, int);
 // Forward declaration end
-
-static void
-finalize_tcl (void)
-{
-    Tcl_Finalize();
-}
 
 static int
 init_handler (
@@ -301,6 +294,14 @@ fsck_handler_info (
 }
 
 static int
+fsck_handler_init (
+    uint32_t UNUSED_VAR(flags)
+) {
+    atexit(Tcl_Finalize);
+    return 0;
+}
+
+static int
 fsck_handler_run (
     void                               *handler_ctx,
     int                                 why,
@@ -397,6 +398,7 @@ fsck_handler_run (
 BOOKMARKFS_API
 struct bookmarkfs_fsck_handler const bookmarkfs_fsck_handler_tcl = {
     .info    = fsck_handler_info,
+    .init    = fsck_handler_init,
     .create  = fsck_handler_create,
     .destroy = fsck_handler_destroy,
     .run     = fsck_handler_run,

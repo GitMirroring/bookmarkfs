@@ -66,6 +66,10 @@ typedef void (bookmarkfs_fsck_handler_info_func) (
     uint32_t flags
 );
 
+typedef int (bookmarkfs_fsck_handler_init_func) (
+    uint32_t flags
+);
+
 typedef int (bookmarkfs_fsck_handler_run_func) (
     void                               *handler_ctx,
     int                                 why,
@@ -74,6 +78,7 @@ typedef int (bookmarkfs_fsck_handler_run_func) (
 
 struct bookmarkfs_fsck_handler {
     bookmarkfs_fsck_handler_info_func *info;
+    bookmarkfs_fsck_handler_init_func *init;
 
     bookmarkfs_fsck_handler_create_func  *create;
     bookmarkfs_fsck_handler_destroy_func *destroy;
