@@ -364,7 +364,7 @@ static int     parse_mntopts      (struct bookmarkfs_conf_opt const *,
                                    uint32_t, struct mntopts *);
 static void    print_help         (uint32_t);
 static void    print_version      (void);
-static int     store_init         (sqlite3 *, uint64_t *, uint64_t *);
+static int     store_init         (sqlite3 *, bool, uint64_t *, uint64_t *);
 static int     store_check_cb     (void *, sqlite3_stmt *);
 // Forward declaration end
 
@@ -2743,6 +2743,7 @@ print_version (void)
 static int
 store_init (
     sqlite3  *db,
+    bool      readonly,
     uint64_t *root_id_ptr,
     uint64_t *tags_root_id_ptr
 ) {
@@ -2763,7 +2764,9 @@ store_init (
     // (after ensuring that no incompatible changes are made).
     if (user_version < 52 || user_version > 89) {
         log_printf("unsupported schema version %" PRIi64, user_version);
-        return -1;
+        if (user_version < 52 || !readonly) {
+            return -1;
+        }
     }
 
     char const *sql = "SELECT `id` FROM `moz_bookmarks` WHERE `guid` = ?";
@@ -2892,7 +2895,7 @@ backend_create (
     if (conf->flags & BOOKMARKFS_BACKEND_NO_SANDBOX) {
         // Defer initialization in sandbox mode, so that
         // user-provided data is only read after entering sandbox.
-        if (0 != store_init(db, &root_id, &tags_root_id)) {
+        if (0 != store_init(db, readonly, &root_id, &tags_root_id)) {
             goto close_db;
         }
     }
@@ -3021,7 +3024,9 @@ backend_sandbox (
     // Deferred db init (see backend_create()).
     // Processing untrusted data before entering sandbox is a potential
     // vulnerability, and should be avoided if possible.
-    if (0 != store_init(ctx->db, &ctx->root_id, &ctx->tags_root_id)) {
+    if (0 != store_init(ctx->db, ctx->flags & BOOKMARKFS_BACKEND_READONLY,
+                &ctx->root_id, &ctx->tags_root_id)
+    ) {
         return -1;
     }
     resp->bookmarks_root_id = ctx->root_id;
