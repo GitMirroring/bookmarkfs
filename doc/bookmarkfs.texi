@@ -3547,6 +3547,8 @@ Function arguments:
 This argument is reserved and should have a value of @t{0}.
 @end table
 
+The function should return @t{0} on success, and @t{-1} on error.
+
 
 @node Get Handler Information
 @subsection Get Handler Information
