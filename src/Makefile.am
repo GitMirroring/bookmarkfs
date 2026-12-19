@@ -43,16 +43,12 @@ if BOOKMARKFS_UTIL
   pkginclude_HEADERS += hash.h hashmap.h prng.h sandbox.h watcher.h
 
   libbookmarkfs_util_la_CPPFLAGS = $(BASE_CPPFLAGS_) $(PTHREAD_CFLAGS)  \
-                                   $(LIBXXHASH_CFLAGS)
+                                   $(LIBXXHASH_CFLAGS) $(LIBSECCOMP_CFLAGS)
   libbookmarkfs_util_la_LDFLAGS  = $(LT_VERSION_INFO_)
-  libbookmarkfs_util_la_LIBADD   = $(PTHREAD_LIBS) $(LIBXXHASH_LIBS)
+  libbookmarkfs_util_la_LIBADD   = $(PTHREAD_LIBS) $(LIBXXHASH_LIBS)  \
+                                   $(LIBSECCOMP_LIBS)
   libbookmarkfs_util_la_SOURCES  = hash.c hashmap.c prng.c sandbox.c  \
                                    version.c watcher.c xstd.c
-
-if SANDBOX
-  libbookmarkfs_util_la_CPPFLAGS += $(LIBSECCOMP_CFLAGS)
-  libbookmarkfs_util_la_LIBADD   += $(LIBSECCOMP_LIBS)
-endif  # SANDBOX
 endif  # BOOKMARKFS_UTIL
 
 if BOOKMARKCTL
